@@ -1,40 +1,152 @@
 version: '3.8'
 
+# services:
+#   mysql-db:
+#     image: mysql:8.0 #.4
+#     container_name: mysql_db
+#     restart: always
+#     # command:
+#     # - --mysql_native_password=ON
+#     environment:
+#       MYSQL_ROOT_PASSWORD: root
+#       MYSQL_DATABASE: mindnotes_db
+#       #MYSQL_USER: kanan
+#       MYSQL_ROOT_USER: root
+#       #MYSQL_PASSWORD: k30g08Y@02
+#       #MYSQL_ROOT_HOST: localhost
+#     ports:
+#       - "3306:3306"
+#     networks:
+#       - mindnotes_network
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#     healthcheck:
+#       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+#       start_period: 30s
+
+#   login-service:
+#     build:
+#       context: ./login_service
+#       dockerfile: Dockerfile
+#     container_name: login_service
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#     environment:
+#       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
+#       SPRING_DATASOURCE_USERNAME: root
+#       SPRING_DATASOURCE_PASSWORD: root #k30g08Y@02
+#       MYSQL_HOST: mysql_db
+#     ports:
+#       - "9090:9090"
+#     networks:
+#       - mindnotes_network
+
+#   self-discovery-service:
+#     build:
+#       context: ./self_discovery_service
+#       dockerfile: Dockerfile
+#     container_name: self_discovery_service
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#     environment:
+#       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
+#       SPRING_DATASOURCE_USERNAME: root
+#       SPRING_DATASOURCE_PASSWORD: root
+#     ports:
+#       - "9091:9091"
+#     networks:
+#       - mindnotes_network
+
+#   coping-with-crisis-service:
+#     build:
+#       context: ./Coping_with_services
+#       dockerfile: Dockerfile
+#     container_name: coping_with_services
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#     environment:
+#       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
+#       SPRING_DATASOURCE_USERNAME: root
+#       SPRING_DATASOURCE_PASSWORD: root
+#     ports:
+#       - "9092:9092"
+#     networks:
+#       - mindnotes_network
+
+#   self-help-service:
+#     build:
+#       context: ./selfHelp
+#       dockerfile: Dockerfile
+#     container_name: self_help_service
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#     environment:
+#       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
+#       SPRING_DATASOURCE_USERNAME: root
+#       SPRING_DATASOURCE_PASSWORD: root
+#     ports:
+#       - "9093:9093"
+#     networks:
+#       - mindnotes_network
+
+#   letter-service:
+#     build:
+#       context: ./letters_Service
+#       dockerfile: Dockerfile
+#     container_name: letter_service
+#     depends_on:
+#       mysql-db:
+#         condition: service_healthy
+#     environment:
+#       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
+#       SPRING_DATASOURCE_USERNAME: root
+#       SPRING_DATASOURCE_PASSWORD: root
+#     ports:
+#       - "9095:9095"
+#     networks:
+#       - mindnotes_network
+
+#   frontend:
+#     build:
+#       context: ./mentalhealthapp
+#       dockerfile: Dockerfile
+#     container_name: frontend
+#     ports:
+#       - "3000:80"
+#     depends_on:
+#       - login-service
+#       - self-discovery-service
+#       - letter-service
+#     networks:
+#       - mindnotes_network
+
+# networks:
+#   mindnotes_network:
+
+# volumes:
+#   mysql_data:
+
 services:
-  mysql-db:
-    image: mysql:8
-    container_name: mysql_db
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: mindnotes_db
-      MYSQL_USER: kanan
-      MYSQL_PASSWORD: k30g08Y@02
-    ports:
-      - "3306:3306"
-    networks:
-      - mindnotes_network
-    volumes:
-      - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
 
   login-service:
     build:
       context: ./login_service
       dockerfile: Dockerfile
     container_name: login_service
-    depends_on:
-      mysql-db:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
-      SPRING_DATASOURCE_USERNAME: kanan
-      SPRING_DATASOURCE_PASSWORD: k30g08Y@02
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mindnotes_db?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: k4G02F #k30g08Y@02
+      MYSQL_HOST: localhost
     ports:
       - "9090:9090"
     networks:
@@ -45,13 +157,12 @@ services:
       context: ./self_discovery_service
       dockerfile: Dockerfile
     container_name: self_discovery_service
-    depends_on:
-      mysql-db:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
-      SPRING_DATASOURCE_USERNAME: kanan
-      SPRING_DATASOURCE_PASSWORD: k30g08Y@02
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mindnotes_db?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: k4G02F
     ports:
       - "9091:9091"
     networks:
@@ -62,13 +173,12 @@ services:
       context: ./Coping_with_services
       dockerfile: Dockerfile
     container_name: coping_with_services
-    depends_on:
-      mysql-db:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
-      SPRING_DATASOURCE_USERNAME: kanan
-      SPRING_DATASOURCE_PASSWORD: k30g08Y@02
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mindnotes_db?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: k4G02F
     ports:
       - "9092:9092"
     networks:
@@ -79,13 +189,12 @@ services:
       context: ./selfHelp
       dockerfile: Dockerfile
     container_name: self_help_service
-    depends_on:
-      mysql-db:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
-      SPRING_DATASOURCE_USERNAME: kanan
-      SPRING_DATASOURCE_PASSWORD: k30g08Y@02
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mindnotes_db?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: k4G02F
     ports:
       - "9093:9093"
     networks:
@@ -96,23 +205,34 @@ services:
       context: ./letters_Service
       dockerfile: Dockerfile
     container_name: letter_service
-    depends_on:
-      mysql-db:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/mindnotes_db?createDatabaseIfNotExist=true
-      SPRING_DATASOURCE_USERNAME: kanan
-      SPRING_DATASOURCE_PASSWORD: k30g08Y@02
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/mindnotes_db?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: k4G02F
     ports:
       - "9095:9095"
     networks:
       - mindnotes_network
+
+  # ml-api-service:
+  #   image: ghcr.io/maja-ra/ml_integration_thesis:latest
+  #   container_name: ml_service
+  #   restart: always
+  #   ports:
+  #     - "8000:8000"
+  #   networks:
+  #     - mindnotes_network
+
 
   frontend:
     build:
       context: ./mentalhealthapp
       dockerfile: Dockerfile
     container_name: frontend
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "3000:80"
     depends_on:
@@ -127,4 +247,3 @@ networks:
 
 volumes:
   mysql_data:
-
