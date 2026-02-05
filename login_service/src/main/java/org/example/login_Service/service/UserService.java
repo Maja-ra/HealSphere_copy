@@ -39,6 +39,9 @@ public class UserService {
             if (passwordEncoder.matches(request.password(), user.getPassword())) {
                 return jwtUtil.generateToken(user.getEmail());
             }
+            // if (request.password() == user.getPassword()) {
+            //     return jwtUtil.generateToken(user.getEmail());
+            // }
         }
         throw new RuntimeException("Invalid credentials");
     }

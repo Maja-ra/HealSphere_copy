@@ -75,7 +75,7 @@ public class SecurityConfig {
                         // Permit access to actuator health/info endpoints without authentication
                         .requestMatchers(EndpointRequest.to("health", "info")).permitAll()
                         // Permit access to registration and login endpoints without authentication
-                        .requestMatchers("/api/v1/user/register", "/api/v1/user/login").permitAll()
+                        .requestMatchers("/api/v1/user/register", "/api/v1/user/login", "/ml").permitAll()
                         // Require authentication for any other request
                         .anyRequest().authenticated()
                 )
