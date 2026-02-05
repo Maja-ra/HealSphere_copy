@@ -8,6 +8,7 @@ import ReportPage from './components/ReportPage';
 import { AuthProvider } from './context/AuthContext';
 import CrisisManagement from './pages/CrisisManagement';
 import SelfHelp from './components/SelfHelp';
+import TreatmentQuestionnaire from './components/TreatmentQuestionnaire';
 import ProgressPage from './components/ProgressPage';
 import './styles/App.css';
 
@@ -16,9 +17,10 @@ const App = () => {
         <AuthProvider>
             <Router>
                 <div className="app-container">
-                    <Routes>
+                    <Routes> 
                         <Route path="/" element={<Login />} />
                         <Route path="/login" element={<Login />} />
+                        <Route path="/ml" element={<TreatmentQuestionnaire />} />
                         <Route path="/register" element={<Register />} />
                         <Route path="/dashboard" element={<Dashboard />} />
                         <Route path="/self-discovery" element={<SelfDiscovery />} />
