@@ -23,3 +23,11 @@ body::before {
     opacity: 0.8;
     z-index: -1;
 }
+
+.columns-2 {
+  column-count: 2;
+}
+
+.columns-3 {
+  column-count: 3;
+}
